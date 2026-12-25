@@ -1,0 +1,46 @@
+package com.dailylogger.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public final class AuthDtos {
+
+    private AuthDtos() {
+    }
+
+    public record RegisterRequest(
+            @NotBlank(message = "Name is required")
+            @Size(max = 120, message = "Name must be at most 120 characters")
+            String uname,
+            @NotBlank(message = "Email is required")
+            @Email(message = "Please enter a valid email address")
+            @Size(max = 255)
+            String email,
+            @NotBlank(message = "Password is required")
+            @Size(min = 6, max = 100, message = "Password must be at least 6 characters")
+            String pwd
+    ) {
+    }
+
+    public record LoginRequest(
+            @NotBlank(message = "Email is required")
+            @Email(message = "Please enter a valid email address")
+            String email,
+            @NotBlank(message = "Password is required")
+            String pwd
+    ) {
+    }
+
+    public record GoogleAuthRequest(
+            @NotBlank(message = "Google ID token is required")
+            String idToken
+    ) {
+    }
+
+    public record UserDto(Long uid, String uname, String email) {
+    }
+
+    public record AuthResponse(String token, UserDto user) {
+    }
+}
